@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEMZONED Castle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Landing Page -->
+    <div id="landing-page" class="landing-page">
+        <div class="castle-background">
+            <div class="castle-silhouette">
+                <div class="tower tower1"></div>
+                <div class="tower tower2"></div>
+                <div class="tower tower3"></div>
+                <div class="castle-body"></div>
+                <div class="castle-gate"></div>
+                <div class="flag flag1">🏳️</div>
+                <div class="flag flag2">👑</div>
+            </div>
+            <div class="floating-elements">
+                <div class="star star1">✨</div>
+                <div class="star star2">⭐</div>
+                <div class="star star3">💫</div>
+                <div class="star star4">✨</div>
+                <div class="star star5">⭐</div>
+            </div>
+            <div class="clouds">
+                <div class="cloud cloud1">☁️</div>
+                <div class="cloud cloud2">☁️</div>
+                <div class="cloud cloud3">☁️</div>
+            </div>
+        </div>
+        
+        <div class="landing-content">
+            <div class="welcome-text">
+                <h1 class="castle-title">👑 FEMZONED Castle</h1>
+                <p class="castle-subtitle">Enter the realm of devotion and community</p>
+                <div class="subtitle-glow"></div>
+            </div>
+            
+            <div class="auth-portal">
+                <div class="portal-glow"></div>
+                <h2>🚪 Enter the Castle</h2>
+                <p>Join our sacred community</p>
+                <div class="landing-auth-buttons">
+                    <button class="portal-btn login-portal" onclick="showLoginFromLanding()">
+                        <span>🔑 Log In</span>
+                    </button>
+                    <button class="portal-btn register-portal" onclick="showRegisterFromLanding()">
+                        <span>⭐ Join Kingdom</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mystical-particles">
+            <div class="particle particle1"></div>
+            <div class="particle particle2"></div>
+            <div class="particle particle3"></div>
+            <div class="particle particle4"></div>
+            <div class="particle particle5"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container" style="display: none;">
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="server-header">
+                <h2>👑 FEMZONED Castle</h2>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- Whisper Category -->
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('whisper')">
+                        <span>📢 WHISPER</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="channels" id="whisper-channels">
+                        <div class="channel" onclick="switchChannel('announcements')">📣 announcements</div>
+                        <div class="channel" onclick="switchChannel('updates')">🆕 updates</div>
+                        <div class="channel" onclick="switchChannel('naya-treats')">🎁 naya-treats</div>
+                        <div class="channel" onclick="switchChannel('weekly-tasks')">📋 weekly-tasks</div>
+                    </div>
+                </div>
+                
+                <!-- Devotion Hall Category -->
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('devotion')">
+                        <span>⛪ DEVOTION HALL</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="channels" id="devotion-channels">
+                        <div class="channel active" onclick="switchChannel('devoted-chat')">💬 devoted-chat</div>
+                        <div class="channel" onclick="switchChannel('inner-circle')">👑 inner-circle</div>
+                        <div class="channel" onclick="switchChannel('suggestions')">💡 suggestions</div>
+                        <div class="channel" onclick="switchChannel('daily-devotion')">🙏 daily-devotion</div>
+                    </div>
+                </div>
+                
+                <!-- Soft Side Category -->
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('softside')">
+                        <span>🌸 SOFT SIDE</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="channels" id="softside-channels">
+                        <div class="channel" onclick="switchChannel('intro')">👋 intro</div>
+                        <div class="channel" onclick="switchChannel('humour')">😂 humour</div>
+                        <div class="channel" onclick="switchChannel('pets')">🐾 pets</div>
+                        <div class="channel" onclick="switchChannel('food')">🍕 food</div>
+                        <div class="channel" onclick="switchChannel('travels')">✈️ travels</div>
+                        <div class="channel" onclick="switchChannel('toys')">🧸 toys</div>
+                        <div class="channel" onclick="switchChannel('sports')">⚽ sports</div>
+                    </div>
+                </div>
+                
+                <!-- Game Slaves Category -->
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('gameslaves')">
+                        <span>🎮 GAME SLAVES</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="channels" id="gameslaves-channels">
+                        <div class="channel" onclick="switchChannel('game-chat')">💬 game-chat</div>
+                        <div class="channel" onclick="switchChannel('media')">📸 media</div>
+                        <div class="channel" onclick="switchChannel('minecraft')">⛏️ minecraft</div>
+                        <div class="channel" onclick="switchChannel('pokemon-game')">🐱 pokemon-game</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Channel Header -->
+            <div class="channel-header">
+                <h3 id="current-channel"># devoted-chat</h3>
+            </div>
+            
+            <!-- Messages Area -->
+            <div class="messages-container" id="messages-container">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <!-- Enhanced Message Input Section -->
+            <div class="enhanced-input-container">
+                <!-- Attachment Preview -->
+                <div class="attachment-preview" id="attachment-preview"></div>
+                
+                <!-- Input Toolbar - ENHANCED WITH GIF BUTTON -->
+                <div class="input-toolbar">
+                    <button class="toolbar-btn" onclick="triggerFileUpload()" title="Upload File">📎</button>
+                    <button class="toolbar-btn" onclick="triggerImageUpload()" title="Upload Image">📸</button>
+                    <button class="toolbar-btn" onclick="toggleGifPicker()" title="Add GIF">🎭</button>
+                    <button class="toolbar-btn" onclick="toggleEmojiPicker()" title="Add Emoji">😊</button>
+                </div>
+                
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <input type="text" id="message-input" placeholder="Message #devoted-chat">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+                
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typing-indicator"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel (Hidden by default) -->
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <h3>👑 Admin Panel</h3>
+            <button onclick="toggleAdminPanel()">✕</button>
+        </div>
+
+        <div class="admin-content">
+            <h4>👥 User Management</h4>
+            <table id="user-select-table" class="admin-user-table">
+                <!-- Table content will be populated by JavaScript -->
+            </table>
+
+            <!-- Grant / Revoke Admin Powers -->
+            <div class="give-admin-container">
+                <h4>⚡ Admin Powers</h4>
+                <input type="text" id="admin-username-input" placeholder="Enter username or email">
+                <div class="admin-btns">
+                    <button onclick="grantAdmin()">Grant Admin</button>
+                    <button onclick="revokeAdmin()">Revoke Admin</button>
+                </div>
+                <p class="hint">Tip: You can also use row actions in the table (Grant/Revoke) if present.</p>
+            </div>
+        </div>
+    </div> <!-- 🔧 FIX: properly close the admin panel -->
+
+    <!-- Profile Popup -->
+    <div id="profile-popup" class="profile-popup"></div>
+    
+    <!-- Admin Toggle Button -->
+    <button class="admin-toggle" onclick="toggleAdminPanel()" title="Open Admin">👑</button>
+    
+    <!-- Hidden File Inputs -->
+    <input type="file" id="file-upload" style="display: none;" accept="*/*" onchange="handleFileUpload(event)">
+    <input type="file" id="image-upload" style="display: none;" accept="image/*,video/*" onchange="handleImageUpload(event)">
+
+    <!-- GIF Picker Modal - NEW MAGICAL ADDITION -->
+    <div class="gif-picker-overlay" id="gif-picker-overlay">
+        <div class="gif-picker-modal">
+            <div class="gif-picker-header">
+                <h3>🎭 Choose Your GIF Magic</h3>
+                <button class="close-gif-picker" onclick="closeGifPicker()">✕</button>
+            </div>
+            
+            <div class="gif-search-container">
+                <input type="text" id="gif-search-input" placeholder="Search for GIFs... ✨" onkeypress="handleGifSearch(event)">
+                <button class="gif-search-btn" onclick="searchGifs()">🔍</button>
+            </div>
+            
+            <div class="gif-categories">
+                <button class="gif-category-btn" onclick="searchGifCategory('excited')">🎉 Excited</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('love')">💖 Love</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('funny')">😂 Funny</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('worship')">🙏 Worship</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('crown')">👑 Royal</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('magic')">✨ Magic</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('queen')">👸 Queen</button>
+                <button class="gif-category-btn" onclick="searchGifCategory('sparkle')">💫 Sparkle</button>
+            </div>
+            
+            <div class="gif-results-container" id="gif-results">
+                <div class="gif-loading" id="gif-loading">Searching for magical GIFs... ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div class="emoji-picker" id="emoji-picker">
+        <div class="emoji-section">
+            <h4>Worship Emojis</h4>
+            <div class="emoji-grid">
+                <span class="emoji" onclick="insertEmoji('👑')">👑</span>
+                <span class="emoji" onclick="insertEmoji('💖')">💖</span>
+                <span class="emoji" onclick="insertEmoji('🙏')">🙏</span>
+                <span class="emoji" onclick="insertEmoji('⭐')">⭐</span>
+                <span class="emoji" onclick="insertEmoji('✨')">✨</span>
+                <span class="emoji" onclick="insertEmoji('💎')">💎</span>
+                <span class="emoji" onclick="insertEmoji('🌸')">🌸</span>
+                <span class="emoji" onclick="insertEmoji('💐')">💐</span>
+            </div>
+        </div>
+        <div class="emoji-section">
+            <h4>Common</h4>
+            <div class="emoji-grid">
+                <span class="emoji" onclick="insertEmoji('😊')">😊</span>
+                <span class="emoji" onclick="insertEmoji('😂')">😂</span>
+                <span class="emoji" onclick="insertEmoji('❤️')">❤️</span>
+                <span class="emoji" onclick="insertEmoji('🔥')">🔥</span>
+                <span class="emoji" onclick="insertEmoji('👏')">👏</span>
+                <span class="emoji" onclick="insertEmoji('🎉')">🎉</span>
+                <span class="emoji" onclick="insertEmoji('💯')">💯</span>
+                <span class="emoji" onclick="insertEmoji('🥰')">🥰</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Context Menu -->
+    <div class="context-menu" id="context-menu">
+        <div class="context-item" onclick="editMessage()">✏️ Edit Message</div>
+        <div class="context-item" onclick="deleteMessage()">🗑️ Delete Message</div>
+        <div class="context-item" onclick="reactToMessage('👑')">👑 React</div>
+        <div class="context-item" onclick="copyMessage()">📋 Copy Text</div>
+    </div>
+    
+    <!-- Login/Registration Modals -->
+    <div id="auth-overlay" class="auth-overlay">
+        <!-- Login Modal -->
+        <div id="login-modal" class="auth-modal">
+            <div class="auth-header">
+                <h2>Welcome Back!</h2>
+                <p>We're so excited to see you again!</p>
+                <button class="close-modal" onclick="closeAuthModal()">✕</button>
+            </div>
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email or Username</label>
+                    <input type="text" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="login-password" required>
+                        <button type="button" class="show-password" onclick="togglePassword('login-password')">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">Log In</button>
+                <div class="auth-switch">
+                    Need an account? <a href="#" onclick="switchToRegister()">Register</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Registration Modal -->
+        <div id="register-modal" class="auth-modal" style="display: none;">
+            <div class="auth-header">
+                <h2>Create an Account</h2>
+                <p>Join the FEMZONED Castle! 👑</p>
+                <button class="close-modal" onclick="closeAuthModal()">✕</button>
+            </div>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="register-password" required>
+                        <button type="button" class="show-password" onclick="togglePassword('register-password')">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-title">Custom Title</label>
+                    <input type="text" id="register-title" placeholder="e.g., Devoted Follower" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label for="register-avatar">Profile Picture</label>
+                    <input type="file" id="register-avatar" accept="image/*">
+                    <div class="avatar-preview">
+                        <img id="avatar-preview-img" src="" alt="Preview" style="display: none;">
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">Create Account</button>
+                <div class="auth-switch">
+                    Already have an account? <a href="#" onclick="switchToLogin()">Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Menu (when logged in) -->
+    <div class="user-menu" id="user-menu">
+        <div class="user-info" onclick="toggleUserDropdown()">
+            <img id="user-avatar" src="" alt="Avatar" class="user-menu-avatar">
+            <span id="user-display-name">Username</span>
+            <span class="dropdown-arrow">▼</span>
+        </div>
+        <div id="user-dropdown" class="user-dropdown">
+            <!-- 🔧 pass current user id + event for profile popup -->
+            <div class="dropdown-item" onclick="showProfile(currentUser, event)">👤 My Profile</div>
+            <div class="dropdown-item" onclick="showSettings()">⚙️ Settings</div>
+            <div class="dropdown-item logout" onclick="logout()">🚪 Log Out</div>
+        </div>
+    </div>
+
+    <!-- Login/Register Buttons (when logged out) -->
+    <div class="auth-buttons" id="auth-buttons" style="display: none;">
+        <button class="login-btn" onclick="showLogin()">Log In</button>
+        <button class="register-btn" onclick="showRegister()">Sign Up</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
